@@ -22,5 +22,5 @@ The API (`/api/v1/cropguard`) is in FullBackendd: 31 tests (`npm run test:cropgu
 Strict CSP (`script-src 'self'`, `connect-src` API only), HSTS, COOP/CORP, `X-Frame-Options`, Permissions-Policy (camera self only) · token in `expo-secure-store` on mobile · service worker no-cache · no XSS sinks · "preliminary assessment, not a diagnosis" wording enforced by the backend content test.
 
 ## Open
-- 🟢 `expo-doctor`: 1 dependency-version check fails (pre-existing). Run `npx expo install --check`.
+- ✅ `expo-doctor` 20/20 (2026-11-28): 15 packages aligned to SDK 58.1 patch versions; `react-dom` pinned to 19.3.0 via `overrides` to match React. Rebuild the APK before the next release (native modules got patch updates). The 22 moderate advisories need the next Expo SDK.
 - 🟢 Weak tomato/maize-healthy classes: see FullBackendd `PRODUCTION_AUDIT.md` "CropGuard model accuracy".
