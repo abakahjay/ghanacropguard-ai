@@ -97,3 +97,7 @@ The FullBackendd API is shared by many live apps (Nsoro, GH-GPT, CleanBridge, Se
 
 - The model bundle has a second ONNX output, `leaf_score` (`ml/cropguard_ml/leaf_gate.py`, folded in by `export`). FullBackendd refuses photos below `meta.leaf_gate.threshold` with `422 not_a_leaf`; web and mobile show a toast asking for a leaf photo. Refit with `scripts\ml.ps1 -Stage leaf-gate` before exporting a new model, and keep the toast handling in both clients.
 - Android APK: `scripts\dev.ps1 -Stage mobile-apk` (see `docs/MOBILE.md`: needs ninja 1.12+, builds from `C:\gcg-build`, signs with the key in `%USERPROFILE%\.android-keys`). Publish it as `GhanaCropGuard.apk` on a GitHub Release; the Get the app page links to `releases/latest/download/GhanaCropGuard.apk`.
+
+## Production hardening — continue here
+
+Audited 2026-11-28 (`PRODUCTION_AUDIT.md`): e2e 8/8, mobile jest 15/15, ML pytest 22/22, CSP verified on 10 pages. Added robots/sitemap/canonical; mobile `npm audit fix` (highs gone). Open: Expo SDK upgrade for the moderates.

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /app
+Disallow: /admin
+Disallow: /auth/
+Disallow: /reset-password
+
+Sitemap: https://ghanacropguard-web.onrender.com/sitemap.xml
