@@ -6,6 +6,7 @@ import CheckScreen from "@/app/(tabs)/index";
 import { ToastProvider } from "@/components/Toast";
 import * as api from "@/lib/api";
 import * as image from "@/lib/image";
+// The camera workflow chains permission, capture, compression and upload; Jest's 5 s// default is too tight when the machine is busy (it flaked in a full-workspace run).jest.setTimeout(30000);
 
 const mockPush = jest.fn();
 jest.mock("expo-router", () => ({ router: { push: (...a) => mockPush(...a) } }));
