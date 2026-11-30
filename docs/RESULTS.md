@@ -1,6 +1,6 @@
 # Results
 
-_Generated 2026-11-30 06:19 by `python -m cropguard_ml.results_doc` from the pipeline's own output files. Re-run it after training to refresh. No figure here is typed by hand._
+_Generated 2026-11-30 07:41 by `python -m cropguard_ml.results_doc` from the pipeline's own output files. Re-run it after training to refresh. No figure here is typed by hand._
 
 ## 1. Dataset
 
@@ -61,70 +61,71 @@ Epoch counts and time budgets in `ml/configs/*.yaml` were set from these measure
 | efficientnet_b0 | not trained/evaluated yet | – | – | – | – | – | – | – | – |
 | convnext_tiny | not trained/evaluated yet | – | – | – | – | – | – | – | – |
 | mobilenetv3_large_ft | mobilenetv3_large_100.ra_in1k | 4.23 | 0.9144 | 92.06% | 99.25% | 0.9117 | 0.1012 | 23.77 | – |
+| mobilenetv3_large_ms | mobilenetv3_large_100.ra_in1k | 4.23 | 0.9303 | 93.33% | 99.28% | 0.9250 | 0.1002 | 13.85 | 6 / 65.5 |
 
 The test split was used once per model, after training and model selection rules were fixed.
 
 ## 4. Deployed model
 
-- Selected bundle: **mobilenetv3_large_100-1.2.0** (`mobilenetv3_large_100.ra_in1k`)
+- Selected bundle: **mobilenetv3_large_100-1.3.0** (`mobilenetv3_large_100.ra_in1k`)
 - Rule: Rule (fixed before any test result was seen): highest validation macro-F1; if two models are
 within 0.5 percentage points, prefer the one with lower CPU latency. Test metrics are reported
 for every model but never used for this choice.
-- Validation macro-F1 0.9144, CPU p50 23.77 ms per image
+- Validation macro-F1 0.9303, CPU p50 13.85 ms per image
 
-## 5. Per-class test results — mobilenetv3_large_ft
+## 5. Per-class test results — mobilenetv3_large_ms
 
-Test images: 3,615 · accuracy 92.06% · macro precision 0.9132 · macro recall 0.9127 · weighted F1 0.9199 · crop identified correctly 99.81%
+Test images: 3,615 · accuracy 93.33% · macro precision 0.9250 · macro recall 0.9264 · weighted F1 0.9328 · crop identified correctly 99.72%
 
 Sorted from weakest to strongest F1:
 
 | Crop | Class | Precision | Recall | F1 | Test images |
 |---|---|---|---|---|---|
-| Tomato | Leaf curl | 0.750 | 0.545 | 0.632 | 77 |
-| Tomato | Verticillium wilt | 0.704 | 0.759 | 0.730 | 116 |
-| Tomato | Leaf blight | 0.809 | 0.746 | 0.776 | 193 |
-| Maize | Leaf spot | 0.852 | 0.857 | 0.854 | 154 |
-| Maize | Healthy | 0.844 | 0.871 | 0.857 | 31 |
-| Tomato | Septoria leaf spot | 0.837 | 0.881 | 0.858 | 344 |
-| Maize | Leaf blight | 0.887 | 0.932 | 0.909 | 118 |
-| Cassava | Brown spot | 0.903 | 0.968 | 0.934 | 220 |
-| Maize | Streak virus | 0.955 | 0.920 | 0.937 | 138 |
-| Tomato | Healthy | 0.886 | 1.000 | 0.940 | 70 |
-| Cassava | Bacterial blight | 0.965 | 0.920 | 0.942 | 389 |
-| Cashew | Anthracnose | 0.972 | 0.927 | 0.949 | 260 |
+| Tomato | Leaf curl | 0.791 | 0.688 | 0.736 | 77 |
+| Tomato | Verticillium wilt | 0.769 | 0.802 | 0.785 | 116 |
+| Tomato | Leaf blight | 0.884 | 0.751 | 0.812 | 193 |
+| Maize | Healthy | 0.794 | 0.871 | 0.831 | 31 |
+| Maize | Leaf spot | 0.897 | 0.844 | 0.870 | 154 |
+| Tomato | Septoria leaf spot | 0.843 | 0.904 | 0.872 | 344 |
+| Maize | Leaf blight | 0.911 | 0.958 | 0.934 | 118 |
+| Maize | Streak virus | 0.937 | 0.964 | 0.950 | 138 |
 | Maize | Fall armyworm | 0.953 | 0.953 | 0.953 | 43 |
-| Cashew | Leaf miner | 0.952 | 0.966 | 0.959 | 207 |
-| Cassava | Green mite | 0.967 | 0.954 | 0.960 | 152 |
-| Cashew | Healthy | 0.953 | 0.985 | 0.969 | 205 |
-| Maize | Leaf beetle | 0.985 | 0.964 | 0.975 | 140 |
-| Cassava | Healthy | 0.962 | 0.994 | 0.978 | 179 |
+| Cassava | Brown spot | 0.942 | 0.968 | 0.955 | 220 |
+| Cashew | Anthracnose | 0.968 | 0.942 | 0.955 | 260 |
+| Cassava | Bacterial blight | 0.964 | 0.954 | 0.959 | 389 |
+| Tomato | Healthy | 0.921 | 1.000 | 0.959 | 70 |
+| Cassava | Green mite | 0.961 | 0.961 | 0.961 | 152 |
+| Cashew | Leaf miner | 0.957 | 0.966 | 0.962 | 207 |
+| Maize | Leaf beetle | 0.985 | 0.957 | 0.971 | 140 |
+| Cashew | Healthy | 0.966 | 0.980 | 0.973 | 205 |
+| Cashew | Gummosis | 0.983 | 0.966 | 0.974 | 59 |
+| Maize | Grasshopper | 0.971 | 0.990 | 0.980 | 101 |
 | Cassava | Mosaic | 0.982 | 0.982 | 0.982 | 167 |
-| Cashew | Gummosis | 1.000 | 0.966 | 0.983 | 59 |
-| Maize | Grasshopper | 0.980 | 0.990 | 0.985 | 101 |
-| Cashew | Red rust | 0.992 | 0.996 | 0.994 | 252 |
+| Cassava | Healthy | 0.983 | 0.983 | 0.983 | 179 |
+| Cashew | Red rust | 0.988 | 0.996 | 0.992 | 252 |
 
 Most frequent confusions:
 
 | True class | Predicted as | Images |
 |---|---|---|
-| Leaf blight | Septoria leaf spot | 25 |
-| Bacterial blight | Brown spot | 23 |
-| Septoria leaf spot | Leaf blight | 21 |
-| Verticillium wilt | Septoria leaf spot | 18 |
-| Leaf blight | Verticillium wilt | 17 |
-| Leaf curl | Septoria leaf spot | 16 |
-| Septoria leaf spot | Verticillium wilt | 13 |
-| Leaf spot | Leaf blight | 13 |
-| Streak virus | Leaf spot | 10 |
-| Anthracnose | Leaf miner | 9 |
-| Verticillium wilt | Leaf blight | 8 |
-| Anthracnose | Healthy | 7 |
+| Leaf blight | Septoria leaf spot | 32 |
+| Verticillium wilt | Septoria leaf spot | 16 |
+| Bacterial blight | Brown spot | 13 |
+| Septoria leaf spot | Verticillium wilt | 12 |
+| Leaf blight | Verticillium wilt | 11 |
+| Leaf spot | Leaf blight | 10 |
+| Leaf curl | Septoria leaf spot | 10 |
+| Septoria leaf spot | Leaf curl | 10 |
+| Septoria leaf spot | Leaf blight | 8 |
+| Anthracnose | Leaf miner | 8 |
+| Brown spot | Bacterial blight | 7 |
+| Leaf spot | Healthy | 7 |
 
-Mean confidence when correct 0.839, when wrong 0.601.
+Mean confidence when correct 0.849, when wrong 0.610.
 
-![Normalised confusion matrix](https://github.com/abakahjay/FullBackendd/raw/main/cropguard/ml/runs/mobilenetv3_large_ft/test_confusion_matrix_normalized.png)
+![Normalised confusion matrix](https://github.com/abakahjay/FullBackendd/raw/main/cropguard/ml/runs/mobilenetv3_large_ms/test_confusion_matrix_normalized.png)
 
-Misclassified test images are listed in FullBackendd `cropguard/ml/runs/mobilenetv3_large_ft/test_misclassified.csv`.
+Misclassified test images are listed in FullBackendd `cropguard/ml/runs/mobilenetv3_large_ms/test_misclassified.csv`.
 
 ## Limits of these numbers
 
