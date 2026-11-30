@@ -1,5 +1,5 @@
 {
-  "model": "mobilenetv3_large_100-1.1.0",
+  "model": "mobilenetv3_large_100-1.2.0",
   "samples": [
     {
       "file": "/samples/cassava_mosaic.jpg",
@@ -11,25 +11,25 @@
         "crop": "cassava"
       },
       "source_file": "Cassava/mosaic/mosaic395_.jpg",
-      "model": "mobilenetv3_large_100-1.1.0",
+      "model": "mobilenetv3_large_100-1.2.0",
       "top3": [
         {
           "class_key": "cassava_mosaic",
           "display_name": "Mosaic",
           "crop": "cassava",
-          "confidence": 0.8863
+          "confidence": 0.87
         },
         {
           "class_key": "cassava_green_mite",
           "display_name": "Green mite",
           "crop": "cassava",
-          "confidence": 0.0573
+          "confidence": 0.0256
         },
         {
-          "class_key": "maize_grasshopper",
-          "display_name": "Grasshopper",
+          "class_key": "maize_leaf_blight",
+          "display_name": "Leaf blight",
           "crop": "maize",
-          "confidence": 0.0095
+          "confidence": 0.0097
         }
       ],
       "correct": true,
@@ -45,25 +45,25 @@
         "crop": "maize"
       },
       "source_file": "Maize/fall armyworm/fall armyworm166_.jpg",
-      "model": "mobilenetv3_large_100-1.1.0",
+      "model": "mobilenetv3_large_100-1.2.0",
       "top3": [
         {
           "class_key": "maize_fall_armyworm",
           "display_name": "Fall armyworm",
           "crop": "maize",
-          "confidence": 0.983
+          "confidence": 0.9517
         },
         {
-          "class_key": "maize_streak_virus",
-          "display_name": "Streak virus",
+          "class_key": "maize_healthy",
+          "display_name": "Healthy",
           "crop": "maize",
-          "confidence": 0.0055
+          "confidence": 0.0128
         },
         {
-          "class_key": "cashew_leaf_miner",
-          "display_name": "Leaf miner",
+          "class_key": "cashew_gummosis",
+          "display_name": "Gummosis",
           "crop": "cashew",
-          "confidence": 0.0015
+          "confidence": 0.004
         }
       ],
       "correct": true,
@@ -79,25 +79,25 @@
         "crop": "cashew"
       },
       "source_file": "Cashew/anthracnose/anthracnose673_.jpg",
-      "model": "mobilenetv3_large_100-1.1.0",
+      "model": "mobilenetv3_large_100-1.2.0",
       "top3": [
         {
           "class_key": "cashew_anthracnose",
           "display_name": "Anthracnose",
           "crop": "cashew",
-          "confidence": 0.9395
+          "confidence": 0.7374
+        },
+        {
+          "class_key": "cashew_healthy",
+          "display_name": "Healthy",
+          "crop": "cashew",
+          "confidence": 0.0282
         },
         {
           "class_key": "maize_fall_armyworm",
           "display_name": "Fall armyworm",
           "crop": "maize",
-          "confidence": 0.0098
-        },
-        {
-          "class_key": "tomato_septoria_leaf_spot",
-          "display_name": "Septoria leaf spot",
-          "crop": "tomato",
-          "confidence": 0.0079
+          "confidence": 0.026
         }
       ],
       "correct": true,
@@ -113,28 +113,28 @@
         "crop": "tomato"
       },
       "source_file": "Tomato/leaf curl/leaf curl149_.jpg",
-      "model": "mobilenetv3_large_100-1.1.0",
+      "model": "mobilenetv3_large_100-1.2.0",
       "top3": [
-        {
-          "class_key": "tomato_leaf_curl",
-          "display_name": "Leaf curl",
-          "crop": "tomato",
-          "confidence": 0.9348
-        },
         {
           "class_key": "tomato_septoria_leaf_spot",
           "display_name": "Septoria leaf spot",
           "crop": "tomato",
-          "confidence": 0.0457
+          "confidence": 0.5838
         },
         {
-          "class_key": "tomato_leaf_blight",
-          "display_name": "Leaf blight",
+          "class_key": "tomato_leaf_curl",
+          "display_name": "Leaf curl",
           "crop": "tomato",
-          "confidence": 0.0058
+          "confidence": 0.2502
+        },
+        {
+          "class_key": "maize_healthy",
+          "display_name": "Healthy",
+          "crop": "maize",
+          "confidence": 0.0218
         }
       ],
-      "correct": true,
+      "correct": false,
       "credit": "Photo: CCMT dataset (Mensah et al., 2023), Mendeley Data, doi:10.17632/bwh3zbpkpv.1, CC BY 4.0"
     }
   ]

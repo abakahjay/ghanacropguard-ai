@@ -100,4 +100,4 @@ The FullBackendd API is shared by many live apps (Nsoro, GH-GPT, CleanBridge, Se
 
 ## Production hardening — continue here
 
-Audited 2026-11-28 (`PRODUCTION_AUDIT.md`): e2e 8/8, mobile jest 15/15, ML pytest 22/22, CSP verified on 10 pages. Added robots/sitemap/canonical; mobile `npm audit fix` (highs gone). Open: Expo SDK upgrade for the moderates.
+Audited 2026-11-28 (`PRODUCTION_AUDIT.md`): e2e 8/8, mobile jest 15/15, ML pytest 26/26 (now in FullBackendd `cropguard/`), CSP verified on 10 pages. Added robots/sitemap/canonical; mobile `npm audit fix` (highs gone). Open: Expo SDK upgrade for the moderates.
