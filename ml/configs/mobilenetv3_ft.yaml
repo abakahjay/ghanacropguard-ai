@@ -1,0 +1,23 @@
+# Continue training MobileNetV3 from runs/mobilenetv3_large/best.pt.
+# The first run hit its 150-minute budget at epoch 3 while validation macro-F1 was still rising.
+run_name: mobilenetv3_large_ft
+arch: mobilenetv3_large_100.ra_in1k
+pretrained: true
+init_checkpoint: runs/mobilenetv3_large/best.pt
+prepared_dir: data/prepared
+output_dir: runs
+image_size: 224
+resize_size: 256
+batch_size: 48
+epochs: 10
+head_warmup_epochs: 0
+lr: 0.0003
+head_lr: 0.0012
+weight_decay: 0.02
+label_smoothing: 0.1
+drop_rate: 0.2
+patience: 3
+time_budget_minutes: 0   # no budget: stop on early stopping or after 10 epochs
+seed: 42
+threads: 12
+workers: 4

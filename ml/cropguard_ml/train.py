@@ -111,6 +111,14 @@ def main() -> None:
 
     model = create_model(cfg["arch"], num_classes, pretrained=cfg.get("pretrained", True),
                          drop_rate=cfg.get("drop_rate", 0.2)).to(device)
+    init_ckpt = cfg.get("init_checkpoint")
+    if init_ckpt:
+        # continue fine-tuning from an earlier run's weights (same arch and classes)
+        ck = torch.load(init_ckpt, map_location=device, weights_only=False)
+        if ck.get("class_to_idx") != train_ds.class_to_idx:
+            raise SystemExit(f"{init_ckpt}: class mapping differs from {cfg['prepared_dir']}")
+        model.load_state_dict(ck["state_dict"])
+        print(f"Initialised from {init_ckpt} (val macro-F1 {ck['best'].get('macro_f1'):.4f})")
     model = model.to(memory_format=torch.channels_last)
 
     warm = int(cfg.get("head_warmup_epochs", 1))
