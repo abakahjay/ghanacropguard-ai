@@ -69,7 +69,7 @@ All errors use one shape: `{"detail": {"code": "...", "message": "...", "fields"
   ],
   "warnings": [
     {
-      "code": "low_confidence | close_alternatives | crop_uncertain | low_resolution | scope",
+      "code": "low_confidence | close_alternatives | crop_uncertain | low_resolution | possibly_not_leaf | scope",
       "message": "\u2026"
     }
   ],
@@ -91,7 +91,7 @@ The values above illustrate the shape only.
 - Decompression-bomb guard (`CROPGUARD_MAX_IMAGE_PIXELS`).
 - Rate limit per user (`CROPGUARD_RATE_LIMIT_PREDICTIONS_PER_MINUTE`, default 20) → `429` with `Retry-After`.
 - If the model bundle is missing or fails its hash check the API returns **`503 model_unavailable`** and records a failed request. It never returns a placeholder prediction.
-- **Leaf check.** Bundles exported with a leaf check (`meta.leaf_gate`) score every photo for "is this a crop leaf at all?". Below the threshold the API answers **`422 not_a_leaf`** (no `fields`), records a failed request and does not store the photo. The web and mobile apps show a toast asking for a leaf photo. The threshold and its measured rates are in `GET /model/info` → `leaf_gate`.
+- **Leaf check.** Bundles exported with a leaf check (`meta.leaf_gate`) score every photo for "is this a crop leaf at all?". Below the threshold the API answers **`422 not_a_leaf`** (no `fields`), records a failed request and does not store the photo. The web and mobile apps show a toast asking for a leaf photo. Since model 1.3.1 there is also a lower `soft_threshold` (set to refuse 98% of validation non-leaves): a score between the two is **not** refused; the result comes back with the `possibly_not_leaf` warning (for example flash-lit single leaves, which the check scores low). The thresholds and their measured rates are in `GET /model/info` → `leaf_gate`.
 
 ## Status codes
 

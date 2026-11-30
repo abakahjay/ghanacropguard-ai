@@ -1,6 +1,6 @@
 # Results
 
-_Generated 2026-11-30 07:41 by `python -m cropguard_ml.results_doc` from the pipeline's own output files. Re-run it after training to refresh. No figure here is typed by hand._
+_Generated 2026-11-30 11:04 by `python -m cropguard_ml.results_doc` from the pipeline's own output files. Re-run it after training to refresh. No figure here is typed by hand._
 
 ## 1. Dataset
 
@@ -67,7 +67,7 @@ The test split was used once per model, after training and model selection rules
 
 ## 4. Deployed model
 
-- Selected bundle: **mobilenetv3_large_100-1.3.0** (`mobilenetv3_large_100.ra_in1k`)
+- Selected bundle: **mobilenetv3_large_100-1.3.1** (`mobilenetv3_large_100.ra_in1k`)
 - Rule: Rule (fixed before any test result was seen): highest validation macro-F1; if two models are
 within 0.5 percentage points, prefer the one with lower CPU latency. Test metrics are reported
 for every model but never used for this choice.
