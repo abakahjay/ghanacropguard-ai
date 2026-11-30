@@ -79,7 +79,7 @@ Per-class guidance lives in FullBackendd `data/cropguard/content.json` and follo
 - Cite only real organisations (CABI, IITA, FAO, MoFA, PlantVillage).
 - Translations go in parallel `guidance.<lang>` objects and are enabled through `supportedLanguages` only after a fluent speaker has reviewed them.
 
-Further docs: `docs/API.md`, `docs/DEPLOYMENT.md`, `docs/MOBILE.md` (EAS builds), `docs/DATA.md`, `docs/TROUBLESHOOTING.md`.
+Further docs: `docs/HOW_IT_WORKS.md` (how the model and system work, with a PDF copy), `docs/API.md`, `docs/DEPLOYMENT.md`, `docs/MOBILE.md` (EAS builds), `docs/DATA.md`, `docs/TROUBLESHOOTING.md`.
 
 ## Skills to use
 
@@ -93,7 +93,13 @@ Load these skills (they are installed for this user) before working in this repo
 
 The FullBackendd API is shared by many live apps (Nsoro, GH-GPT, CleanBridge, SeedBridge, GhanaCropGuard web and mobile, the portfolio and the static MTN/AFA pages). Before changing any route, middleware, error shape, CORS, auth or rate limit, grep those apps' folders in `Desktop/VS Projects` for what they use, and keep each of them working.
 
+## Model (2026-11-30)
+
+Live: **mobilenetv3_large_100-1.3.1** (CNN, MobileNetV3-Large, ImageNet transfer learning; trained in three rounds: CCMT → continued fine-tune → + ~3,400 PlantVillage/Indian-cassava training photos). Test (3,615 CCMT photos): accuracy 0.933, macro precision 0.925, recall 0.926, F1 0.925 (1.1.0 was 0.891/0.880/0.896/0.885). Full explanation for readers: `docs/HOW_IT_WORKS.md` and its PDF `docs/HOW_IT_WORKS.pdf` (regenerate the PDF when the .md changes). Generated figures: `docs/RESULTS.md`; real-world check: FullBackendd `cropguard/test_pics/RESULTS.md`. Open: 2 of 5 flash-lit healthy tomato photos in test_pics are still refused by the leaf check.
+
 ## Leaf check and Android release
 
-- The model bundle has a second ONNX output, `leaf_score` (FullBackendd `cropguard/ml/cropguard_ml/leaf_gate.py`, folded in by `export`). FullBackendd refuses photos below `meta.leaf_gate.threshold` with `422 not_a_leaf`; web and mobile show a toast asking for a leaf photo. Refit with `scripts\ml.ps1 -Stage leaf-gate` before exporting a new model, and keep the toast handling in both clients.
+- The model bundle has a second ONNX output, `leaf_score` (FullBackendd `cropguard/ml/cropguard_ml/leaf_gate.py`, folded in by `export`): logistic regression on the CNN's 1,280 penultimate features plus 10 colour statistics (`colour_features`, traced into the graph; since 1.3.1), fitted with lighting-augmented leaves and non-leaves and the leaf-check-only photos from `ml.ps1 -Stage leaf-extra`.
+- Two thresholds in `meta.leaf_gate`: below `soft_threshold` FullBackendd refuses with `422 not_a_leaf` (web and mobile show a toast asking for a leaf photo); between `soft_threshold` and `threshold` it returns the result with the `possibly_not_leaf` warning (both clients render API warnings generically, no client code needed). Bundles without `soft_threshold` behave as before. Refit with `scripts\ml.ps1 -Stage leaf-gate` before exporting a new model, and keep the toast handling in both clients.
+- The model runs on the server only; the APK has no model, so a new model needs no APK rebuild.
 - Android APK: `scripts\dev.ps1 -Stage mobile-apk` (see `docs/MOBILE.md`: needs ninja 1.12+, builds from `C:\gcg-build`, signs with the key in `%USERPROFILE%\.android-keys`). Publish it as `GhanaCropGuard.apk` on a GitHub Release; the Get the app page links to `releases/latest/download/GhanaCropGuard.apk`.
