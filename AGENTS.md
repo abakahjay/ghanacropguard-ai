@@ -4,14 +4,14 @@ This file provides guidance to Codex (claude.ai/code) when working with code in 
 
 ## What this is
 
-GhanaCropGuard AI: classify a photo of a cashew, cassava, maize or tomato leaf into one of the CCMT dataset classes (disease / pest / healthy). It returns a confidence, the top alternatives and plain-language guidance. This repo holds three parts; the API lives in another repo:
+GhanaCropGuard AI: classify a photo of a cashew, cassava, maize or tomato leaf into one of the CCMT dataset classes (disease / pest / healthy). It returns a confidence, the top alternatives and plain-language guidance. This repo holds the two clients; the API **and the ML pipeline** live in FullBackendd:
 
 | Folder | Stack |
 |---|---|
-| `ml/` | Python package `cropguard_ml`: PyTorch + timm training, scikit-learn eval, ONNX export |
+| ML (FullBackendd `cropguard/`) | `cropguard/ml`: Python package `cropguard_ml` (PyTorch + timm training, scikit-learn eval, ONNX export); `cropguard/artifacts` model bundles; `cropguard/test_pics` real-world test photos. Moved there 2026-11-30. |
 | `web/` | React 19 + Vite, wouter, Tailwind 4, plain JavaScript (static site) |
 | `mobile/` | Expo SDK 58, React Native 0.88, expo-router, plain JavaScript |
-| API | **FullBackendd** (`../FullBackendd-master/FullBackendd-master`, Express + Mongoose 5, deployed at https://fullbackendd.onrender.com), every route under `/api/v1/cropguard`. Its `AGENTS.md` section "GhanaCropGuard AI" covers the server side. |
+| API | **FullBackendd** (`../FullBackendd`, Express + Mongoose 9, deployed at https://fullbackendd.onrender.com), every route under `/api/v1/cropguard`. Its `AGENTS.md` section "GhanaCropGuard AI" covers the server side. |
 
 Results are framed as a preliminary assessment, **not a diagnosis**. Keep that framing in any user-facing text.
 
@@ -30,9 +30,9 @@ Running the tools directly:
 
 ```bash
 # Lint (CI)
-ruff check ml
+cd ../FullBackendd/cropguard && ruff check ml
 
-# ML (from ml/, venv at ml/.venv)
+# ML (from FullBackendd/cropguard/ml, venv at cropguard/ml/.venv; scripts\ml.ps1 here forwards to FullBackendd\cropguard\ml.ps1)
 pytest -q
 pytest tests/test_prepare_split.py::test_name -q
 python -m cropguard_ml.train --config configs/smoke.yaml      # 2-epoch pipeline check, not for reporting
@@ -55,9 +55,9 @@ EXPO_PUBLIC_API_URL=http://<lan-ip>:7004 npx expo start
 
 ## Architecture
 
-**ML → API contract.** The pipeline (`download`/`download_zip` → `prepare` → `train --config configs/*.yaml` → `evaluate` → `export` → `select_model`) ends with a bundle (`model.onnx` + `meta.json`) activated as `artifacts/models/active`. `select_model` chooses by **validation** macro-F1 only (test metrics never select; within 0.5 pp the lower CPU latency wins). `dev.ps1 -Stage api-model` copies the bundle into FullBackendd `data/cropguard/model`, where `onnxruntime-node` loads it once at startup after checking the sha256 in `meta.json`. Two things are mirrored across the repos and must change together:
-- `ml/cropguard_ml/preprocess.py` ↔ FullBackendd `utils/cropguardPreprocess.js` (a port of PIL's bicubic resize, centre crop and normalisation, verified bit-identical). The parameters come from `meta.json`.
-- `ml/cropguard_ml/labels.py` ↔ FullBackendd `data/cropguard/content.json` (`classes`; the class index is the sorted order of the canonical keys, and the API reads the labels for predictions from `meta.json`).
+**ML → API contract.** The pipeline (`download`/`download_zip` → `prepare` → `train --config configs/*.yaml` → `evaluate` → `export` → `select_model`) ends with a bundle (`model.onnx` + `meta.json`) activated as FullBackendd `cropguard/artifacts/models/active`. `select_model` chooses by **validation** macro-F1 only (test metrics never select; within 0.5 pp the lower CPU latency wins). `dev.ps1 -Stage api-model` copies the bundle into FullBackendd `data/cropguard/model`, where `onnxruntime-node` loads it once at startup after checking the sha256 in `meta.json`. Two things are mirrored across the repos and must change together:
+- FullBackendd `cropguard/ml/cropguard_ml/preprocess.py` ↔ FullBackendd `utils/cropguardPreprocess.js` (a port of PIL's bicubic resize, centre crop and normalisation, verified bit-identical). The parameters come from `meta.json`.
+- FullBackendd `cropguard/ml/cropguard_ml/labels.py` ↔ FullBackendd `data/cropguard/content.json` (`classes`; the class index is the sorted order of the canonical keys, and the API reads the labels for predictions from `meta.json`).
 
 `web_data` and `demo_samples` generate `web/src/data/dataset.json`, `web/src/data/samples.json` and `web/public/samples/`. Do not hand-type any accuracy figure or dataset count; all of them come from these scripts. With no trained model, `samples.json` is `{"model": null, "samples": []}` and the pages show placeholders.
 
@@ -69,7 +69,7 @@ EXPO_PUBLIC_API_URL=http://<lan-ip>:7004 npx expo start
 
 ## Generated files
 
-`ml/data/`, `ml/runs/`, `artifacts/`, `logs/`, `web/dist/` and `web/e2e/.results/` are generated or large. Don't edit or commit them.
+FullBackendd `cropguard/ml/data/`, `cropguard/ml/runs/*/best.pt`, `cropguard/artifacts/**/*.onnx`, `cropguard/logs/`, plus `logs/`, `web/dist/` and `web/e2e/.results/` are generated or large. Don't edit or commit them.
 
 ## Content rules for guidance text
 
@@ -95,5 +95,5 @@ The FullBackendd API is shared by many live apps (Nsoro, GH-GPT, CleanBridge, Se
 
 ## Leaf check and Android release
 
-- The model bundle has a second ONNX output, `leaf_score` (`ml/cropguard_ml/leaf_gate.py`, folded in by `export`). FullBackendd refuses photos below `meta.leaf_gate.threshold` with `422 not_a_leaf`; web and mobile show a toast asking for a leaf photo. Refit with `scripts\ml.ps1 -Stage leaf-gate` before exporting a new model, and keep the toast handling in both clients.
+- The model bundle has a second ONNX output, `leaf_score` (FullBackendd `cropguard/ml/cropguard_ml/leaf_gate.py`, folded in by `export`). FullBackendd refuses photos below `meta.leaf_gate.threshold` with `422 not_a_leaf`; web and mobile show a toast asking for a leaf photo. Refit with `scripts\ml.ps1 -Stage leaf-gate` before exporting a new model, and keep the toast handling in both clients.
 - Android APK: `scripts\dev.ps1 -Stage mobile-apk` (see `docs/MOBILE.md`: needs ninja 1.12+, builds from `C:\gcg-build`, signs with the key in `%USERPROFILE%\.android-keys`). Publish it as `GhanaCropGuard.apk` on a GitHub Release; the Get the app page links to `releases/latest/download/GhanaCropGuard.apk`.

@@ -1,5 +1,7 @@
 # GhanaCropGuard AI
 
+> The ML pipeline (`ml/`), model bundles (`artifacts/`) and `test_pics/` moved to FullBackendd `cropguard/` on 2026-11-30. `scripts\ml.ps1` here forwards to it; paths below that start with `ml/` or `artifacts/` are relative to that folder.
+
 Photograph a cashew, cassava, maize or tomato leaf and get the likely disease or pest, with its
 confidence, two alternatives and practical next steps. The model is trained on the **CCMT dataset**
 of photos taken on Ghanaian farms (Mensah et al., 2023; CC BY 4.0).

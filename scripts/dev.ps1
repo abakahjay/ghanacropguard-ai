@@ -2,10 +2,10 @@
 GhanaCropGuard AI - local development runner (Windows PowerShell 5+).
   powershell -ExecutionPolicy Bypass -File scripts\dev.ps1 -Stage <stage>
 The API is FullBackendd (separate repo, Express + MongoDB, routes under /api/v1/cropguard).
-Set $env:FULLBACKEND_DIR if it is not at ..\FullBackendd-master\FullBackendd-master.
+Set $env:FULLBACKEND_DIR if it is not at ..\FullBackendd.
 Stages:
   api-setup     npm install for FullBackendd (needs its .env with MONGO_URI and JWT_SECRET)
-  api-model     copy the trained bundle (artifacts\models\active) into FullBackendd data\cropguard\model
+  api-model     copy the trained bundle (FullBackendd\cropguard\artifacts\models\active) into FullBackendd data\cropguard\model
   api-admin     create/promote a CropGuard administrator (prompts for the password)
   api           start FullBackendd on http://0.0.0.0:7004
   api-test      CropGuard tests in FullBackendd (needs CROPGUARD_TEST_MONGO_URI: a local *_test database)
@@ -24,7 +24,7 @@ $ErrorActionPreference = "Stop"
 $Root = Resolve-Path (Join-Path $PSScriptRoot "..")
 $Web = Join-Path $Root "web"
 $Mobile = Join-Path $Root "mobile"
-$Api = if ($env:FULLBACKEND_DIR) { $env:FULLBACKEND_DIR } else { Join-Path $Root "..\FullBackendd-master\FullBackendd-master" }
+$Api = if ($env:FULLBACKEND_DIR) { $env:FULLBACKEND_DIR } else { Join-Path $Root "..\FullBackendd" }
 $ApiUrl = "http://localhost:7004"
 
 function Get-LanIp {
@@ -43,7 +43,7 @@ switch ($Stage) {
   "api-setup" { Assert-Api; Push-Location $Api; try { npm install --legacy-peer-deps } finally { Pop-Location } }
   "api-model" {
     Assert-Api
-    $src = Join-Path $Root "artifacts\models\active"
+    $src = Join-Path $Api "cropguard\artifacts\models\active"
     if (-not (Test-Path (Join-Path $src "model.onnx"))) { throw "No trained bundle at $src. Run scripts\ml.ps1 -Stage pipeline first." }
     $dest = Join-Path $Api "data\cropguard\model"
     New-Item -ItemType Directory -Force $dest | Out-Null
