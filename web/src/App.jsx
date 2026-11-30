@@ -1,6 +1,7 @@
 import { Component, useEffect } from "react";
 import { Route, Switch, useLocation } from "wouter";
 
+
 import { ToastProvider } from "@/components/Toast";
 import { AuthProvider, Protected } from "@/lib/auth";
 import { AdminPage } from "@/pages/Admin";
